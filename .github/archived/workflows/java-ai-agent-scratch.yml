@@ -1,13 +1,13 @@
 name: java-ai-agent-scratch
 
 on:
-  push:
-    paths:
-      - "java-ai-agent-scratch/**"
-      - ".github/workflows/java-ai-agent-scratch.yml"
-  pull_request:
-    paths:
-      - "java-ai-agent-scratch/**"
+#  push:
+#    paths:
+#      - "java-ai-agent-scratch/**"
+#      - ".github/workflows/java-ai-agent-scratch.yml"
+#  pull_request:
+#    paths:
+#      - "java-ai-agent-scratch/**"
   workflow_dispatch:
 
 jobs:
