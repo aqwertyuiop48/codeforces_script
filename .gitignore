@@ -15,3 +15,5 @@ interviews/scala3_/*.class
 Python/selenium_/*.pyc
 Python/selenium_/__pycache__
 build
+springboot-demo
+spring-ai-demo
