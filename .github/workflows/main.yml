@@ -28,7 +28,9 @@ jobs:
           python-version: '3.12'
 
       - name: Run all MATLAB files in the folder
-        run: |
+        uses: matlab-actions/run-command@v3
+        with:
+          command: |
             mkdir -p output
             # Make sure the script is executable
             chmod +x ./run_all_matlab_files.sh
@@ -36,9 +38,8 @@ jobs:
             ./run_all_matlab_files.sh
             matlab -batch "disp('Running MATLAB code inline!'); a = 3; b = 5; disp(['Sum: ', num2str(a+b)])"
 
-
       - name: Upload plot artifact
         uses: actions/upload-artifact@v4
         with:
-         name: all plots
-         path: output  # Path to the generated plot
+          name: all plots
+          path: output  # Path to the generated plot
