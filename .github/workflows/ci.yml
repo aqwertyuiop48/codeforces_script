@@ -1,9 +1,9 @@
-name: CI
+name: CI CI
 
 on:
-#  push:
-#    branches: [ main, master ]
-#  pull_request:
+  push:
+    branches:
+      - java_  # Adjust the branch name as needed
   workflow_dispatch:
 
 jobs:
