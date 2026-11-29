@@ -1,3 +1,19 @@
+/*
+Annotations count
+
+Category	Count	Unique (not in main)	Also in main
+Spring Boot	26	13	13
+Spring Framework	60	38	22
+JUnit 5	47	46	1
+Mockito	4	4	0
+Lombok	16	16	0
+Jakarta	5	1	4
+Jackson	6	6	0
+Java	11	2	9
+Custom (in this file)	4	4	0
+Total	179	130	49
+ */
+
 package com.example.springboot_demo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
