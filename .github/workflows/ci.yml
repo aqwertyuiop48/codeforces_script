@@ -23,8 +23,8 @@ jobs:
 
       - name: Build and test
         run: |
-         chmod +x mvnw && ./mvnw -B verify
          mvn clean compile spring-boot:start && sleep 10 && mvn spring-boot:stop
+         chmod +x mvnw && ./mvnw -B verify
 
       - name: Upload test reports
         if: always()
