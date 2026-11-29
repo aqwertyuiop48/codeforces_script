@@ -113,6 +113,7 @@ import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.jmx.export.annotation.ManagedAttribute;
 import org.springframework.jmx.export.annotation.ManagedOperation;
 import org.springframework.jmx.export.annotation.ManagedResource;
+import org.springframework.jmx.support.RegistrationPolicy;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 import org.springframework.resilience.annotation.ConcurrencyLimit;
@@ -266,7 +267,7 @@ import java.util.stream.Stream;
 @EnableTransactionManagement
 @EnableCaching
 @CacheConfig(cacheNames = "demoStatusCache")
-@EnableMBeanExport
+@EnableMBeanExport(registration = RegistrationPolicy.IGNORE_EXISTING)
 @EnableAspectJAutoProxy(proxyTargetClass = true)
 @EnableResilientMethods
 @EnableJpaRepositories(considerNestedRepositories = true)
