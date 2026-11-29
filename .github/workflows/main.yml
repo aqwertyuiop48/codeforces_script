@@ -15,12 +15,12 @@ jobs:
 
     steps:
       - name: Checkout the code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v2
         with:
-          matlab-version: 'R2023b'  # Specify the MATLAB version (adjust as needed)
+          release: 'R2023b'  # Specify the MATLAB version (adjust as needed)
 
       - name: Set up Python
         uses: actions/setup-python@v5
