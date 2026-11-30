@@ -27,11 +27,30 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Prepare output and run shell script
-        run: |
-          mkdir -p output
-          chmod +x ./run_all_matlab_files.sh
-          ./run_all_matlab_files.sh
+      # Plain `matlab -batch` in a `run:` step has no license with setup-matlab v2+.
+      # Public-repo licensing is only provided inside matlab-actions/run-command,
+      # so loop over the .m files in MATLAB itself.
+      - name: Run all MATLAB files in the folder
+        uses: matlab-actions/run-command@v3
+        with:
+          command: |
+            if ~isfolder('output'), mkdir('output'); end
+            runAll_files = dir(fullfile('files', '*.m'));
+            runAll_failed = {};
+            for runAll_k = 1:numel(runAll_files)
+              runAll_f = fullfile(runAll_files(runAll_k).folder, runAll_files(runAll_k).name);
+              fprintf('Running %s...\n', runAll_f);
+              try
+                run(runAll_f);
+              catch runAll_err
+                fprintf(2, 'FAILED %s: %s\n', runAll_f, runAll_err.message);
+                runAll_failed{end+1} = runAll_files(runAll_k).name;
+              end
+              close all;
+            end
+            if ~isempty(runAll_failed)
+              error('Failed scripts: %s', strjoin(runAll_failed, ', '));
+            end
 
       - name: Run inline MATLAB code
         uses: matlab-actions/run-command@v3
