@@ -20,12 +20,7 @@ jobs:
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v1
         with:
-          matlab-version: 'R2023b'  # Specify the MATLAB version (adjust as needed)
-
-      - name: Set up Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: '3.8'
+          release: 'R2023b'  # Specify the MATLAB version (adjust as needed)
 
       - name: Run all MATLAB files in the folder
         run: |
