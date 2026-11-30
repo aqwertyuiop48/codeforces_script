@@ -27,6 +27,17 @@ jobs:
         with:
           python-version: '3.12'
 
+          # Same .m files run from the shell script with GNU Octave (no license needed).
+      - name: Install Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y octave xvfb
+
+      - name: Run all MATLAB files via shell script (Octave)
+        run: |
+          chmod +x ./run_all_matlab_files.sh
+          ./run_all_matlab_files.sh
+
       # Plain `matlab -batch` in a `run:` step has no license with setup-matlab v2+.
       # Public-repo licensing is only provided inside matlab-actions/run-command,
       # so loop over the .m files in MATLAB itself.
@@ -51,14 +62,6 @@ jobs:
             if ~isempty(runAll_failed)
               error('Failed scripts: %s', strjoin(runAll_failed, ', '));
             end
-
-      # Trial: same files via the .sh using `matlab-batch`. Not documented as licensed
-      # for public repos without MLM_LICENSE_TOKEN, so it can't fail the job.
-      - name: Run all MATLAB files via shell script (matlab-batch, trial)
-        continue-on-error: true
-        run: |
-          chmod +x ./run_all_matlab_files.sh
-          ./run_all_matlab_files.sh
 
       - name: Run inline MATLAB code
         uses: matlab-actions/run-command@v3
