@@ -34,6 +34,64 @@ jobs:
         run: |
           cd cpp_  # Change to the directory containing C++ files
           for file in *.cpp; do
+            # No -lboost_system: Boost.System is header-only, and newer Boost (ubuntu-latest = 26.04) no longer ships that library
+            g++ "$file" -o "${file%.cpp}" -lboost_filesystem -lboost_regex    # Link Boost libraries , and Compile each C++ file to an executable
+          done
+
+      - name: Run C++ programs
+        run: |
+          cd cpp_
+          for exe in *; do
+            if [[ -x "$exe" ]]; then  # Check if it is an executable
+              ./"$exe"  # Run the executable
+            fi
+          done
+
+      - name: Compile C programs
+        run: |
+          cd c_  # Change to the directory containing C files
+          for file in *.c; do
+            gcc "$file" -o "${file%.c}"  # Compile each C file to an executable
+          done
+
+      - name: Run C programs
+        run: |
+          cd c_
+          for exe in *; do
+            if [[ -x "$exe" ]]; then  # Check if it is an executable
+              ./"$exe"  # Run the executable
+            fi
+          done
+
+
+
+  legacy_build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up GCC
+        run: sudo apt-get install g++
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flask
+          sudo apt-get update
+          sudo apt-get install -y libboost-all-dev nasm  # Install Boost libraries
+
+      - name: Compile C++ programs
+        run: |
+          cd cpp_  # Change to the directory containing C++ files
+          for file in *.cpp; do
+            # No -lboost_system: Boost.System is header-only, and newer Boost (ubuntu-latest = 26.04) no longer ships that library
             g++ "$file" -o "${file%.cpp}" -lboost_system -lboost_filesystem -lboost_regex    # Link Boost libraries , and Compile each C++ file to an executable
           done
 

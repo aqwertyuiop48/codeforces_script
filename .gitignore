@@ -8,3 +8,5 @@ interviews
 .gradle
 build
 target
+spring-ai-demo
+springboot-demo
