@@ -52,6 +52,14 @@ jobs:
               error('Failed scripts: %s', strjoin(runAll_failed, ', '));
             end
 
+      # Trial: same files via the .sh using `matlab-batch`. Not documented as licensed
+      # for public repos without MLM_LICENSE_TOKEN, so it can't fail the job.
+      - name: Run all MATLAB files via shell script (matlab-batch, trial)
+        continue-on-error: true
+        run: |
+          chmod +x ./run_all_matlab_files.sh
+          ./run_all_matlab_files.sh
+
       - name: Run inline MATLAB code
         uses: matlab-actions/run-command@v3
         with:
