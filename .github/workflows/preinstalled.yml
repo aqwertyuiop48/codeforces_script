@@ -42,8 +42,10 @@ jobs:
           java -jar cpp_inJava_inMemory_inKotlin.jar
 
 
-          echo 'print(245)' | kotlin -Xrepl
-          echo 'print(2454)' | kotlinc -Xrepl
+          # The old REPL (-Xrepl) is gone in newer Kotlin ("no scripting plugin loaded").
+          # Evaluate snippets with -e, or pipe them into a script file instead.
+          kotlin -e "print(245)"
+          echo 'print(2454)' > snippet.kts && kotlinc -script snippet.kts
           kotlin -e "print(245400)"
 
       - name: Run Kotlin Application again

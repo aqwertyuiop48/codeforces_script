@@ -8,7 +8,8 @@ node_modules
 .vscode
 *.class
 META-INF/
-
+springboot-demo
+spring-ai-demo
 
 # scala
 # Ignore everything in interviews/scala3_

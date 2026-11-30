@@ -1,0 +1,69 @@
+name: Kotlin Version Check (legacy, -Xrepl)
+
+# Legacy copy of preinstalled.yml from before the REPL broke.
+# Hosted runners can't give you an older Kotlin: ubuntu-22.04 and ubuntu-24.04 both
+# ship the same preinstalled Kotlin (2.4.21 as of Nov 2026), and ubuntu-20.04 is retired.
+# When this last passed (2026-09-03) the runners had Kotlin 2.4.10, so pin that version.
+
+on:
+  push:
+    branches: [ kotlin_ ]
+  workflow_dispatch:
+
+env:
+  KOTLIN_VERSION: 2.4.10
+
+jobs:
+  check-kotlin:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install pinned Kotlin ${{ env.KOTLIN_VERSION }} (overrides the preinstalled one)
+        run: |
+          curl -fsSL -o kotlin.zip \
+            "https://github.com/JetBrains/kotlin/releases/download/v${KOTLIN_VERSION}/kotlin-compiler-${KOTLIN_VERSION}.zip"
+          unzip -q kotlin.zip -d "$HOME/kotlin-legacy"
+          rm kotlin.zip
+          echo "$HOME/kotlin-legacy/kotlinc/bin" >> "$GITHUB_PATH"
+
+      - name: Check Kotlin version
+        run: |
+          which kotlinc
+          kotlin -version
+          kotlinc -version
+
+      - name: Compile Kotlin Code
+        run: |
+          kotlinc src/main/kotlin/com/example/Main.kt -include-runtime -d Main.jar
+          kotlinc src/main/kotlin/com/example/Subs.kt -include-runtime -d Subs.jar
+          kotlinc src/main/kotlin/com/example/java_inMemory_inKotlin.kt -include-runtime -d java_inMemory_inKotlin.jar
+          kotlinc src/main/kotlin/com/example/cpp_Java_inMemory_inKotlin.kt -include-runtime -d cpp_Java_inMemory_inKotlin.jar
+          kotlinc src/main/kotlin/com/example/cpp_inJava_inMemory_inKotlin.kt -include-runtime -d cpp_inJava_inMemory_inKotlin.jar
+
+
+      - name: Run Kotlin Application
+        run: |
+          cd interviews/kotlin_
+          kotlinc -script leetcode.kts
+
+          chmod +x execution.sh
+          ./execution.sh
+
+          cd ../..
+          java -jar Main.jar
+          java -jar Subs.jar
+          java -jar java_inMemory_inKotlin.jar
+          java -jar cpp_Java_inMemory_inKotlin.jar
+          java -jar cpp_inJava_inMemory_inKotlin.jar
+
+
+          echo 'print(245)' | kotlin -Xrepl
+          echo 'print(2454)' | kotlinc -Xrepl
+          kotlin -e "print(245400)"
+
+      - name: Run Kotlin Application again
+        run: |
+          cd interviews/kotlin_
+          kotlin leetcode.kts
