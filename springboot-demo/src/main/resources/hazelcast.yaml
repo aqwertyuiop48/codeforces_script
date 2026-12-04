@@ -1,0 +1,13 @@
+# Picked up automatically by Spring Boot from src/main/resources.
+# Turns off network discovery so the embedded Hazelcast member starts
+# on its own straight away instead of searching for other members.
+hazelcast:
+  cluster-name: springboot-demo
+  network:
+    join:
+      auto-detection:
+        enabled: false
+      multicast:
+        enabled: false
+      tcp-ip:
+        enabled: false

@@ -23,7 +23,7 @@ jobs:
 
       - name: Build and test
         run: |
-         mvn clean compile spring-boot:start && sleep 10 && mvn spring-boot:stop
+         mvn clean compile spring-boot:start -Dspring-boot.start.maxAttempts=240 && sleep 10 && mvn spring-boot:stop
          chmod +x mvnw && ./mvnw -B verify
 
       - name: Upload test reports

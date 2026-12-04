@@ -198,19 +198,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.time.Instant;
 import java.time.LocalTime;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Deque;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.PriorityQueue;
-import java.util.Queue;
-import java.util.Stack;
-import java.util.ArrayDeque;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
@@ -322,6 +310,7 @@ public class SpringbootDemoApplication {
         Interviews.java8();
         Interviews.collections();
         Interviews.linkedList();
+        Interviews.optional();
         SpringApplication.run(SpringbootDemoApplication.class, args);
     }
 
@@ -1325,6 +1314,16 @@ public class SpringbootDemoApplication {
                     b.apply(10, 10)
             );
             c.accept("Java!");
+        }
+
+        public static void optional() {
+            System.out.println("================optional====================");
+            Optional<String> name = Optional.of("name");
+            name = Optional.ofNullable("name");
+            System.out.printf("%s, %s",name,name.orElse(null));
+            System.out.println(name.isPresent());
+            System.out.println(name.get());
+            System.out.println(name.orElseGet(() -> null));
         }
 
         public static void linkedList() {
